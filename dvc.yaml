@@ -1,0 +1,8 @@
+stages:
+  preprocess:
+    cmd: python src/data_preprocessing.py 
+    deps: 
+      - src/data_preprocessing.py
+      - data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+    outs:
+      - data/processed/cleaned_customer_data.csv
