@@ -16,3 +16,19 @@ stages:
       hash: md5
       md5: b57724aa67a2fb762f64261507095125
       size: 901471
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/cleaned_customer_data.csv
+      hash: md5
+      md5: b57724aa67a2fb762f64261507095125
+      size: 901471
+    - path: src/train.py
+      hash: md5
+      md5: b8c2c8efd30835f30a2a2cdb4ad48fc4
+      size: 3134
+    outs:
+    - path: models/logistic_regression_pipeline.pkl
+      hash: md5
+      md5: 0b4da5edc65964664216ccbfee15b323
+      size: 7521
