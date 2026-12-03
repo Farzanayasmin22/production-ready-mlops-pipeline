@@ -1,5 +1,5 @@
 outs:
-- md5: e111dff8423aa1aa57a1143c44be7588
+- md5: 0b4da5edc65964664216ccbfee15b323
   size: 7521
   hash: md5
   path: logistic_regression_pipeline.pkl
