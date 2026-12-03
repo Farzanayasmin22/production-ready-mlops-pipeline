@@ -1,6 +1,8 @@
 
 import pandas as pd
 import joblib
+import mlflow
+import mlflow.sklearn
 
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
@@ -10,22 +12,21 @@ from sklearn.linear_model import LogisticRegression
 
 from sklearn.metrics import (
     accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
     classification_report,
     confusion_matrix
 )
 
-# 1. Load cleaned dataset
-df = pd.read_csv(
-    "data/processed/cleaned_customer_data.csv"
-)
+# 1. Set MLflow experiment
+mlflow.set_experiment("Customer-Churn-Prediction")
 
-# 2. Separate features and target
+# 2. Load dataset
+df = pd.read_csv("data/processed/cleaned_customer_data.csv")
+
 X = df.drop(columns=["Churn"])
-
-y = df["Churn"].map({
-    "No": 0,
-    "Yes": 1
-})
+y = df["Churn"].map({"No": 0, "Yes": 1})
 
 # 3. Identify numerical and categorical columns
 numeric_columns = X.select_dtypes(
@@ -36,17 +37,12 @@ categorical_columns = X.select_dtypes(
     include=["object", "str"]
 ).columns.tolist()
 
-print("Numerical columns:", numeric_columns)
-print("Categorical columns:", categorical_columns)
-
-# 4. Create preprocessing transformers
+# 4. Create preprocessing pipeline
 numeric_transformer = StandardScaler()
-
 categorical_transformer = OneHotEncoder(
     handle_unknown="ignore"
 )
 
-# 5. Combine preprocessing steps
 preprocessor = ColumnTransformer(
     transformers=[
         ("num", numeric_transformer, numeric_columns),
@@ -54,18 +50,18 @@ preprocessor = ColumnTransformer(
     ]
 )
 
-# 6. Create Logistic Regression pipeline
+# 5. Create Logistic Regression pipeline
 model_pipeline = Pipeline(
     steps=[
         ("preprocessing", preprocessor),
         ("model", LogisticRegression(
-            max_iter=1000,
+            max_iter=500,
             random_state=42
         ))
     ]
 )
 
-# 7. Split dataset
+# 6. Split dataset
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -74,27 +70,51 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-# 8. Train the model
-model_pipeline.fit(X_train, y_train)
+# 7. Start MLflow run
+with mlflow.start_run():
 
-# 9. Make predictions
-y_pred = model_pipeline.predict(X_test)
+    # Train model
+    model_pipeline.fit(X_train, y_train)
 
-# 10. Evaluate the model
-accuracy = accuracy_score(y_test, y_pred)
+    # Make predictions
+    y_pred = model_pipeline.predict(X_test)
 
-print("\nLogistic Regression Accuracy:", accuracy)
+    # Calculate metrics
+    accuracy = accuracy_score(y_test, y_pred)
+    precision = precision_score(y_test, y_pred)
+    recall = recall_score(y_test, y_pred)
+    f1 = f1_score(y_test, y_pred)
 
-print("\nClassification Report:")
-print(classification_report(y_test, y_pred))
+    # 8. Log parameters
+    mlflow.log_param("model_name", "Logistic Regression")
+    mlflow.log_param("max_iter", 500)
+    mlflow.log_param("random_state", 42)
+    mlflow.log_param("test_size", 0.2)
 
-print("\nConfusion Matrix:")
-print(confusion_matrix(y_test, y_pred))
+    # 9. Log metrics
+    mlflow.log_metric("accuracy", accuracy)
+    mlflow.log_metric("precision", precision)
+    mlflow.log_metric("recall", recall)
+    mlflow.log_metric("f1_score", f1)
 
-# 11. Save the complete pipeline
-joblib.dump(
-    model_pipeline,
-    "models/churn_pipeline.pkl"
-)
+    # 10. Log trained model
+    mlflow.sklearn.log_model(
+        model_pipeline,
+        name="logistic-regression-model"
+    )
 
-print("\nLogistic Regression pipeline saved successfully!")
+    # 11. Print evaluation results
+    print("Logistic Regression Accuracy:", accuracy)
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred))
+    print("\nConfusion Matrix:")
+    print(confusion_matrix(y_test, y_pred))
+
+    # Save model locally
+    joblib.dump(
+        model_pipeline,
+        "models/logistic_regression_pipeline.pkl"
+    )
+
+    print("\nModel trained and logged successfully!")
+
