@@ -9,8 +9,8 @@ stages:
       size: 977501
     - path: src/data_preprocessing.py
       hash: md5
-      md5: 0bd7bef21bdb403b26e1b8a658c5b440
-      size: 719
+      md5: c7ecd73330899c8c10cfa41511c382d4
+      size: 762
     outs:
     - path: data/processed/cleaned_customer_data.csv
       hash: md5
@@ -25,10 +25,10 @@ stages:
       size: 901471
     - path: src/train.py
       hash: md5
-      md5: b8c2c8efd30835f30a2a2cdb4ad48fc4
-      size: 3134
+      md5: d09f99e869ca5b5089ab13a0a8378501
+      size: 3135
     outs:
     - path: models/logistic_regression_pipeline.pkl
       hash: md5
-      md5: 0b4da5edc65964664216ccbfee15b323
+      md5: e111dff8423aa1aa57a1143c44be7588
       size: 7521

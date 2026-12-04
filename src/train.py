@@ -55,9 +55,9 @@ model_pipeline = Pipeline(
     steps=[
         ("preprocessing", preprocessor),
         ("model", LogisticRegression(
-            C=0.1,
+            C=1.0,
             max_iter=500,
-            random_state=42
+            random_state=42 
         ))
     ]
 )
@@ -91,7 +91,7 @@ with mlflow.start_run():
     mlflow.log_param("max_iter", 500)
     mlflow.log_param("random_state", 42)
     mlflow.log_param("test_size", 0.2)
-    mlflow.log_param("C", 0.1)
+    mlflow.log_param("C", 1.0)
 
     # 9. Log metrics
     mlflow.log_metric("accuracy", accuracy)

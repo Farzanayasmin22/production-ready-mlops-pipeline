@@ -32,3 +32,4 @@ df.to_csv(
 )
 
 print("\nCleaned dataset saved successfully!")
+print("Preprocessing pipeline executed!")
