@@ -1,5 +1,6 @@
 
 import pandas as pd
+import os
 
 # 1. Load raw dataset
 df = pd.read_csv(
@@ -14,6 +15,7 @@ df["TotalCharges"] = pd.to_numeric(
 
 # 3. Handle missing values
 df["TotalCharges"] = df["TotalCharges"].fillna(0)
+#"These rows are customers with tenure 0, so 0 is correct."
 
 # 4. Remove unnecessary customerID column
 df = df.drop(columns=["customerID"])
@@ -24,6 +26,8 @@ print(df.isnull().sum())
 
 print("\nDataset shape:")
 print(df.shape)
+
+os.makedirs("data/processed", exist_ok=True)
 
 # 6. Save cleaned dataset
 df.to_csv(
