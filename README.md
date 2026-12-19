@@ -348,8 +348,7 @@ The API is containerized with Docker and runs locally. Render is the planned hos
 
 **Farsana Yasmin**
 
-Data Science and MLOps learner
-
+Aspiring Data Scientist
 GitHub: [@Farzanayasmin22](https://github.com/Farzanayasmin22)
 
 *This project was built as part of my practical learning journey in Data Science, Machine Learning and MLOps.*
