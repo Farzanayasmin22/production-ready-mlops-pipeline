@@ -1,6 +1,6 @@
 import pandas as pd
 
-df = pd.read_csv(r"C:\Users\yasmi\OneDrive\Documents\Mlops-customer-churn\data\raw\WA_Fn-UseC_-Telco-Customer-Churn.csv")
+df = pd.read_csv("data/processed/cleaned_customer_data.csv")
 
 print("First 5 rows")
 print(df.head())
