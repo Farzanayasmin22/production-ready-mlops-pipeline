@@ -9,8 +9,8 @@ stages:
       size: 977501
     - path: src/data_preprocessing.py
       hash: md5
-      md5: c7ecd73330899c8c10cfa41511c382d4
-      size: 762
+      md5: 7db40a9783c008bf3ea667b882756869
+      size: 882
     outs:
     - path: data/processed/cleaned_customer_data.csv
       hash: md5
