@@ -6,3 +6,5 @@ dvc==3.67.1
 dvc-gdrive==3.0.1
 fastapi==0.165.0
 uvicorn==0.55.0
+httpx
+evidently==0.7.23
